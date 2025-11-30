@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dự Án Cuối Cùng - Khám Phá Việt Nam</title>
+<style>
+  /* --- 1. THIẾT LẬP CƠ BẢN (MOBILE FIRST) --- */
+  html {
+    scroll-behavior: smooth; /* Mặc định cuộn mượt */
+    box-sizing: border-box;
+  }
+
+  *, *:before, *:after {
+    box-sizing: inherit;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #fdfdfd;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* Skip to content link (Yêu cầu tiếp cận) */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #000;
+    color: white;
+    padding: 8px;
+    z-index: 100;
+    transition: top 0.3s;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+
+  /* Đoạn văn nội dung */
+  .intro-text {
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+    text-align: left;
+    padding: 0 10px;
+  }
+
+  /* --- GRID LAYOUT (MOBILE - 1 CỘT) --- */
+  /* Sử dụng Grid 1 cột với khoảng cách 10px */
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 cột chiếm hết không gian */
+    gap: 10px; /* Khoảng cách giữa các hàng và cột là 10px */
+    padding: 10px;
+  }
+
+  /* Style cho thẻ Figure (Khung chứa ảnh và chữ) */
+  figure {
+    margin: 0;
+    padding: 15px;
+    border: 5px solid #ddd; /* Viền mặc định */
+    background-color: #fff0f0; /* Nền sáng mặc định (hồng nhạt giống mẫu) */
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  /* Style cho hình ảnh */
+  figure img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; /* Đảm bảo ảnh không bị méo */
+    border: 3px solid #333;
+    margin-bottom: 15px;
+    transition: border-radius 0.5s ease;
+  }
+
+  figcaption {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #c0392b;
+  }
+
+  /* --- 2. TABLET VIEW (Min-width: 772px) --- */
+  @media screen and (min-width: 772px) {
+    .gallery {
+      grid-template-columns: 1fr 1fr; /* Lưới 2 cột */
+    }
+
+    figure {
+      /* Không lặp lại các quy tắc không cần thiết, chỉ thay đổi layout */
+    }
+
+    figure img {
+      border-radius: 50%; /* Đặt bán kính đường viền để tạo hình tròn */
+    }
+
+    /* Đặt con số cuối cùng (hình cuối) chiếm cả hai cột */
+    figure:last-child {
+      grid-column: span 2;
+    }
+  }
+
+  /* --- 3. DESKTOP VIEW (Min-width: 992px) --- */
+  @media screen and (min-width: 992px) {
+    .gallery {
+      /* Chuyển sang 3 cột để quy tắc "mỗi hình thứ 3" hoạt động hợp lý hơn */
+      grid-template-columns: repeat(3, 1fr); 
+    }
+
+    /* Xóa bán kính đường viền khỏi tất cả các hình (trở về hình vuông/chữ nhật) */
+    figure img {
+      border-radius: 0;
+    }
+
+    /* Đặt mỗi con số thứ ba (3rd, 6th...) chiếm cả hai cột */
+    figure:nth-child(3n) {
+      grid-column: span 2;
+    }
+    
+    /* Reset lại thẻ cuối cùng nếu nó không phải là thứ 3 (để tránh xung đột logic) */
+    figure:last-child {
+      grid-column: auto; /* Reset quy tắc tablet */
+    }
+    /* Áp dụng lại quy tắc 3n cho phần tử cuối nếu nó rơi vào vị trí đó */
+    figure:nth-child(3n):last-child {
+      grid-column: span 2;
+    }
+  }
+
+  /* --- 4. PREFERS-REDUCED-MOTION (Giảm chuyển động) --- */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto; /* Xóa hành vi cuộn mượt */
+    }
+    
+    figure, figure img {
+      transition: none; /* Tắt hiệu ứng chuyển cảnh */
+    }
+  }
+
+  /* --- 5. PREFERS-COLOR-SCHEME: DARK (Chế độ tối) --- */
+  @media (prefers-color-scheme: dark) {
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+
+    figure {
+      background-color: #333333; /* Màu nền tối */
+      border-color: #000000; /* Màu viền đen */
+    }
+
+    figcaption {
+      color: #ffeb3b; /* Màu phông chữ nhạt hơn (màu vàng) */
+    }
+
+    h1 {
+      color: #ecf0f1;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- Link nhảy đến nội dung chính (Yêu cầu tiếp cận) -->
+  <a href="#main-content" class="skip-link">Nhảy đến nội dung chính</a>
+
+  <header>
+    <h1>Vẻ Đẹp Việt Nam</h1>
+    <div class="intro-text">
+      <p>Chào mừng bạn đến với bộ sưu tập ảnh phong cảnh Việt Nam. Dự án này thể hiện khả năng thiết kế đáp ứng (responsive design), thay đổi bố cục linh hoạt từ điện thoại sang máy tính bảng và máy tính để bàn.</p>
+      <p>Trang web này cũng tôn trọng sở thích của người dùng. Hãy thử chuyển sang Chế độ tối (Dark Mode) hoặc bật Giảm chuyển động (Reduced Motion) trên thiết bị của bạn để thấy sự thay đổi.</p>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="gallery">
+      <!-- Hình 1 -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=500&q=80" alt="Cảnh núi non hùng vĩ tại Hà Giang với những con đường đèo uốn lượn">
+        <figcaption>Hà Giang</figcaption>
+      </figure>
+
+      <!-- Hình 2 -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1528127269322-53996db86677?w=500&q=80" alt="Cánh đồng lúa chín vàng rực rỡ tại Mù Cang Chải">
+        <figcaption>Mù Cang Chải</figcaption>
+      </figure>
+
+      <!-- Hình 3 (Sẽ span 2 cột ở Desktop) -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=500&q=80" alt="Vịnh Hạ Long với hàng nghìn hòn đảo đá vôi lớn nhỏ trên mặt nước xanh ngọc">
+        <figcaption>Vịnh Hạ Long</figcaption>
+      </figure>
+
+      <!-- Hình 4 -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&q=80" alt="Phố cổ Hội An lung linh dưới ánh đèn lồng vào buổi tối">
+        <figcaption>Hội An</figcaption>
+      </figure>
+
+      <!-- Hình 5 -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1557750255-c76072a7aad1?w=500&q=80" alt="Cầu Vàng tại Đà Nẵng được nâng đỡ bởi hai bàn tay khổng lồ">
+        <figcaption>Cầu Vàng</figcaption>
+      </figure>
+
+      <!-- Hình 6 (Sẽ span 2 cột ở Desktop) -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1504457047772-27faf1c00561?w=500&q=80" alt="Chợ nổi Cái Răng Cần Thơ tấp nập thuyền bè buôn bán">
+        <figcaption>Chợ Nổi Cần Thơ</figcaption>
+      </figure>
+      
+       <!-- Hình 7 (Sẽ span 2 cột ở Tablet do là con cuối cùng) -->
+       <figure>
+        <img src="https://images.unsplash.com/photo-1464817739973-0128fe77aaa1?w=500&q=80" alt="Thành phố Hồ Chí Minh sôi động về đêm với ánh đèn rực rỡ">
+        <figcaption>Sài Gòn Night</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Dự án Responsive Web Design</p>
+  </footer>
+
+</body>
+</html>
